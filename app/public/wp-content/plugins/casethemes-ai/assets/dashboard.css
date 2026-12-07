@@ -1,0 +1,2 @@
+/* Only the tab owned by this plugin; the theme and addon styles are untouched. */
+.pxl-dsb-menu-left [data-ctai-tab] a::before{content:"\f155"!important;font-family:dashicons!important}

@@ -1,0 +1,220 @@
+-----------------------------------------------------------------------------------------
+Version 1.3.5 - 25 October, 2026
+-----------------------------------------------------------------------------------------
+- Updated (30 October, 2026): Point wizard Extras Help center to casethemes.net/support/ and rename Get Theme Support to Submit a Ticket linking to support.casethemes.net/, without changing theme files or other dashboard destinations.
+- Fixed (30 October, 2026): Finish wizard imports on the Merlin ready screen instead of the WordPress dashboard; keep the final screen accessible after completion without clearing saved setup state. Imports outside the wizard return to the theme dashboard.
+- Fixed (30 October, 2026): Reduce legacy SCSS compiler memory for deeply nested selector lists by sharing parent selector expansions and unchanged ancestor arrays, and releasing empty output block selectors; retain identical generated CSS.
+- Fixed (30 October, 2026): Keep Skip existing posts and Crop image checkmarks visible in standalone Merlin wizards when WordPress admin color variables are absent.
+- Fixed (30 October, 2026): Support legacy template-based import option/progress popups (including Maiko), close controls and manual upload alongside current theme markup; avoid silently ignoring Import Demo selections.
+- Fixed (30 October, 2026): Continue demo import with explicit warnings for individual failed media, retaining failure when no media can be imported; preserve source URLs and error reasons in logs and post-import checks.
+- Fixed (30 October, 2026): Decode AJAX JSON errors, read component checkbox state directly, and send the correct content selection flag.
+- Fixed (30 October, 2026): Generate image sizes in small authenticated AJAX batches before finalizing import, avoiding a single long-running crop request.
+- Fixed (26 October, 2026): Return to the WordPress dashboard after import instead of reloading the retired setup wizard; redirect completed setup links for administrators.
+- Fixed (26 October, 2026): Load import nonce/reliability handling in the Merlin setup wizard; dismiss the download loader and report failed or malformed download responses.
+- Fixed (26 October, 2026): Keep the manual ZIP download link and upload popup working after HTTP and malformed-response failures; validate file selection/size, prevent duplicate uploads and open import options after a successful upload.
+- Fixed (26 October, 2026): Normalize and validate the manual upload demo identifier before creating extraction directories.
+- Updated: Install optional CaseThemes AI 1.0.0 from https://api.bravisthemes.com/plugins/casethemes-ai.zip.
+- Added: Offer the bundled CaseThemes AI plugin as an optional installation after demo import.
+- Added: Show a post-import action for installing CaseThemes AI without requiring theme changes.
+- Improved: Run demo import steps sequentially and stop on a failed request with a retry action.
+- Improved: Resume a retried import without repeating a completed destructive initialization step.
+- Improved: Validate downloaded and extracted demo packages before destructive import operations.
+- Added: Check the front page, menu locations, Elementor kit, media files, uploads directory and rewrite rules after import.
+- Fixed: Wait for import initialization and finalization before advancing or reporting success.
+- Fixed: Regenerate rewrite rules after import so imported pretty URLs work immediately.
+- Fixed: Stop copying demo CSS into theme files during import.
+- Fixed: Remove PHP 8.4 XML parser deprecations and dynamic parser properties.
+- Fixed: Require explicit JSON success before advancing demo import; reject empty, zero and malformed responses.
+- Fixed: Preserve legacy importer error output as a failed response instead of reporting success.
+- Fixed: Stop on media extraction errors and invalid widget/settings JSON; check optional settings files before reading.
+- Fixed: Resolve icon data using both legacy -pro names and current bundled filenames.
+- Added: Table Control, repeaters inside Elementor tabs and optional popup menu support.
+- Added: Slick assets and optional Swiper 11 support without changing the default Swiper version.
+- Updated: Align the bundled SCSS compiler with Case Addons at version 1.12.0.
+- Preserved: Bravis update endpoint, local template library and one-page menu visibility behavior.
+
+-----------------------------------------------------------------------------------------
+Version 1.3.4 - 06 October, 2026
+-----------------------------------------------------------------------------------------
+- Updated: Point the activation submit-a-ticket link to support.casethemes.net while retaining the main support page for other dashboard links.
+- Updated: Retain the theme default success message and check icon in development mode without changing license validation.
+- Added: Configurable optional paid customization services card below Theme Activation, styled entirely by the plugin with no remote requests.
+- Improved: Replace plain Theme Resources links with compact outlined icon buttons and responsive help actions.
+- Improved: Clarify New Releases and Business Themes collections, link card images/titles and style license removal as a secondary action.
+- Fixed: Stop enabling DEV_MODE automatically; development overrides must be explicitly configured, matching Case Addons defaults.
+- Updated: Link Featured to the featured themes section on the CaseThemes homepage.
+- Updated: Link the Selected for You collection to the Business product category.
+- Added: Local collection banners composed from original homepage screenshots; configure the New Release collection link.
+- Improved: Present Featured, New Release and Selected for You as theme collection cards with Explore Collection actions.
+- Improved: Place All Access Membership above the CaseThemes product collection.
+- Fixed: Keep marketing button icons visible by inheriting the button text color.
+- Added: Dashboard product showcase with local editable content/images, responsive cards and a browser-saved collapse preference; no marketing API requests.
+- Improved: Compact demo cards with cropped previews and always-visible Preview/Import actions; add native WordPress icons to every dashboard navigation item.
+- Fixed: Keep plugin dashboard styles and navigation labels active across Dashboard, Install Plugins and Import Demo, overriding theme styles only on these screens.
+- Improved: Apply the CaseThemes blue palette and WordPress Dashicons through scoped plugin dashboard styles loaded after theme CSS; compact cards now follow their content height.
+- Improved: Provide plugin-managed dashboard resources and accurate system limits for compatible themes, retaining the original theme dashboard when the plugin is inactive.
+- Fixed: Clarify development-mode activation messages without changing license validation or activation handling.
+- Improved: Manage dashboard video tutorial and support URLs in the plugin, overriding theme defaults through pxl_server_info.
+- Fixed: Declare the legacy SCSS compiler storeEnv property to prevent PHP 8.2+ dynamic property deprecation warnings when compiling mixin content.
+- Improved: Spread the first plugin update check over 24 hours and subsequent checks over randomized 48-72 hour intervals.
+- Fixed: Persist the update check schedule in the database, including after API errors and ordinary cache flushes.
+- Fixed: Prevent concurrent update checks from sending duplicate API requests.
+- Improved: Preserve the last valid update information while waiting for the next check or during API outages.
+- Removed: HTTP fallback and automatic redirects from plugin update requests to avoid additional requests.
+- Fixed: Send plugin update requests to api.bravisthemes.com.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.3.3 - 06 October, 2026
+-----------------------------------------------------------------------------------------
+- Removed theme update checks, dashboard update controls, and theme upgrade handling.
+- Removed JavaScript and CSS used by the theme updater.
+- Preserved plugin update checking and caching.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.3.2 - 25 August, 2026
+-----------------------------------------------------------------------------------------
+- Improved plugin update checking performance.
+- Reduced unnecessary requests to the update server.
+- Improved API stability and overall performance.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.3.1 - 31 March, 2026
+-----------------------------------------------------------------------------------------
+- Fixed potential security vulnerabilities.
+
+-----------------------------------------------------------------------------------------
+Version 1.3.0 - 23 Feb, 2026
+-----------------------------------------------------------------------------------------
+- Update auto update theme
+- Fixed active purchase code
+- Update dowloand demo data for connect false
+
+
+-----------------------------------------------------------------------------------------
+Version 1.2.0 - 09 September, 2025
+-----------------------------------------------------------------------------------------
+- Update auto update theme
+- fixed active purchase code
+- update dowloand demo data for connect false
+- update elementor import template library
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.9 - 04 Mar, 2025
+-----------------------------------------------------------------------------------------
+- Support Section Container for Elementor.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.8 - 05 December, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Redux Framework update.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.7 - 21 November, 2024
+-----------------------------------------------------------------------------------------
+- Fix _load_textdomain_just_in_time error with latest WordPress version.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.6 - 13 November, 2024
+-----------------------------------------------------------------------------------------
+- ADDED: Template Library
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.5 - 29 October, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Elementor and Elementor Pro updated recently to v. 3.25.1 and 3.25.0.
+
+-----------------------------------------------------------------------------------------
+Version 1.1.4 - 12 September, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Fixed some issues for latest Elementor version 3.24.0
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.3 - 28 August, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: SCSS RGBA
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.2 - 23 July, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Icon in elementor editor
+
+
+-----------------------------------------------------------------------------------------
+Version 1.1.1 - 08 July, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: update wp_register_style swiper
+- Remove: dynamic_enqueue_scripts_post function
+- Add action: elementor/element/parse_css
+
+-----------------------------------------------------------------------------------------
+Version 1.1.0 - 18 June, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Warning when updating Elementor 3.22.x
+
+Version 1.0.9 - 06 May, 2024
+-----------------------------------------------------------------------------------------
+- Fixed: Redux Framework update (Option select icon in Page Option not working)
+
+
+
+Version 1.0.8 - 10 March, 2024
+-----------------------------------------------------------------------------------------
+- Fixed: Flex Container
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.7 - 30 January, 2024
+-----------------------------------------------------------------------------------------
+- Fixed: Elementor Editor not working.
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.6 - 29 January, 2024
+-----------------------------------------------------------------------------------------
+- FIXED: Demo Data
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.5 - 05 December, 2023
+-----------------------------------------------------------------------------------------
+- FIXED: Load Icon SVG
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.4 - 14 September, 2023
+-----------------------------------------------------------------------------------------
+- FIXED: Redux Outdate
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.3 - 04 September, 2023
+-----------------------------------------------------------------------------------------
+- FIXED: Notice PHP 8.0
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.2 - 13 July, 2023
+-----------------------------------------------------------------------------------------
+- FIXED: Notice PHP 8.0
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.1 - 22 June, 2023
+-----------------------------------------------------------------------------------------
+- FIXED: Crop Image
+
+
+-----------------------------------------------------------------------------------------
+Version 1.0.0 - 11 September, 2022
+-----------------------------------------------------------------------------------------
+- Initial release

@@ -1,0 +1,9 @@
+-----------------------------------------------------------------------------------------
+Version 1.0.0 - 25 October, 2026
+-----------------------------------------------------------------------------------------
+- Release: Consolidate the existing 0.3.0 implementation as CaseThemes AI 1.0.0; no content-generation behavior changes in this release.
+- Included: Provider settings, encrypted API keys, business profile, text/image generation and Content Studio.
+- Included: Elementor and compatible Case/Bravis widget content discovery, selective apply and conflict-aware restore.
+- Included: Native post-field editing and authenticated Original/Proposed layout previews.
+- Distribution: Install from https://api.casethemes.net/plugins/casethemes-ai.zip through Case/Bravis Addons.
+- Verification: Release syntax and archive checks; earlier integration results use mocked providers. Live provider acceptance and Bravis live-theme verification are not claimed.

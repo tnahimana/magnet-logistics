@@ -1,0 +1,9 @@
+/* Standalone Merlin pages can omit WordPress admin color variables.
+ * WordPress uses a white checkmark, so checked controls need a solid fallback.
+ * Component controls have their own full-size transparent input and green label.
+ */
+.merlin__body .pxl-imp-opt-skip-posts input[type="checkbox"]:checked,
+.merlin__body .pxl-imp-opt-crop input[type="checkbox"]:checked {
+    background-color: var(--wp-admin-theme-color, #2271b1);
+    border-color: var(--wp-admin-theme-color, #2271b1);
+}

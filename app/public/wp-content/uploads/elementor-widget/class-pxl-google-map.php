@@ -1,0 +1,11 @@
+<?php
+
+class PxlGoogleMap_Widget extends Pxltheme_Core_Widget_Base{
+    protected $name = 'pxl_google_map';
+    protected $title = 'BR Google Maps';
+    protected $icon = 'eicon-google-maps';
+    protected $categories = array( 'pxltheme-core' );
+    protected $params = '{"sections":[{"name":"source_section","label":"Source Settings","tab":"content","controls":[{"name":"address","label":"Address","type":"text","default":"New York, United States"},{"name":"coordinate","label":"Coordinate","type":"text","default":"40.6976684,-74.2605501"},{"name":"markercoordinate","label":"Marker Coordinate","type":"text","description":"Enter marker coordinate of Map, format input (latitude, longitude)","default":"40.6976684,-74.2605501"},{"name":"markericon","label":"Marker Icon","type":"media"},{"name":"type","label":"Map Type","type":"select","options":{"ROADMAP":"ROADMAP","HYBRID":"HYBRID","SATELLITE":"SATELLITE","TERRAIN":"TERRAIN"},"default":"ROADMAP"},{"name":"style","label":"Style Template","type":"select","options":{"light-monochrome":"Light Monochrome","blue-water":"Blue water","midnight-commander":"Midnight Commander","paper":"Paper","red-hues":"Red Hues","hot-pink":"Hot Pink","custom":"Custom"},"default":"light-monochrome"},{"name":"content","label":"Custom Template","type":"code","language":"json","description":"Get template from snazzymaps.com: <a href=\"https:\/\/snazzymaps.com\/\" target=\"_blank\">Click Here<\/a>","condition":{"style":"custom"}},{"name":"zoom","label":"Zoom","type":"text","default":13,"description":"Enter number."},{"name":"height","label":"Height","type":"text","default":"350","description":"Enter number."},{"name":"scrollwheel","label":"Scroll Wheel","type":"switcher"},{"name":"pancontrol","label":"Pan Control","type":"switcher"},{"name":"zoomcontrol","label":"Zoom Control","type":"switcher"},{"name":"scalecontrol","label":"Scale Control","type":"switcher"},{"name":"maptypecontrol","label":"Map Type Control","type":"switcher"},{"name":"streetviewcontrol","label":"Street View Control","type":"switcher"},{"name":"overviewmapcontrol","label":"Over View Map Control","type":"switcher"}]}]}';
+    protected $styles = array(  );
+    protected $scripts = array( 'pxl-map-api','pxl-map' );
+}

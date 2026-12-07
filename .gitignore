@@ -1,0 +1,12 @@
+.DS_Store
+logs/
+conf/
+app/sql/
+app/public/wp-config.php
+app/public/wp-content/cache/
+app/public/wp-content/upgrade/
+app/public/wp-content/upgrade-temp-backup/
+app/public/wp-content/uploads/elementor/css/
+*.log
+*.sql
+*.sql.gz
