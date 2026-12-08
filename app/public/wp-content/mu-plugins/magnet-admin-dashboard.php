@@ -47,6 +47,29 @@ function magnet_dash_ensure_table() {
 add_action( 'admin_init', 'magnet_dash_ensure_table' );
 
 /**
+ * Configure PHPMailer with saved SMTP settings when enabled.
+ */
+add_action( 'phpmailer_init', function ( $phpmailer ) {
+	$smtp = get_option( 'magnet_smtp_settings', array() );
+	if ( empty( $smtp['enabled'] ) || empty( $smtp['host'] ) ) {
+		return;
+	}
+	$phpmailer->isSMTP();
+	$phpmailer->Host     = $smtp['host'];
+	$phpmailer->Port     = (int) ( $smtp['port'] ?? 587 );
+	$enc                 = $smtp['encryption'] ?? 'tls';
+	$phpmailer->SMTPSecure = 'none' === $enc ? '' : $enc;
+	$phpmailer->SMTPAuth = ! empty( $smtp['username'] );
+	if ( $phpmailer->SMTPAuth ) {
+		$phpmailer->Username = $smtp['username'];
+		$phpmailer->Password = $smtp['password'] ?? '';
+	}
+	if ( ! empty( $smtp['from_email'] ) ) {
+		$phpmailer->setFrom( $smtp['from_email'], $smtp['from_name'] ?? 'Magnet Logistics Ltd', false );
+	}
+} );
+
+/**
  * Capture Contact Form 7 submissions for Quotations & Contact Us.
  */
 add_action( 'wpcf7_submit', function ( $contact_form, $result ) {
@@ -239,6 +262,34 @@ function magnet_dash_handle_actions() {
 	$table  = magnet_dash_ensure_table();
 	$action = sanitize_key( wp_unslash( $_POST['magnet_dash_action'] ) );
 
+	// 0. SMTP Settings & Test Email
+	if ( 'save_smtp' === $action ) {
+		$smtp = array(
+			'enabled'    => ! empty( $_POST['smtp_enabled'] ) ? 1 : 0,
+			'host'       => sanitize_text_field( wp_unslash( $_POST['smtp_host'] ?? '' ) ),
+			'port'       => (int) ( $_POST['smtp_port'] ?? 587 ),
+			'encryption' => in_array( $_POST['smtp_encryption'] ?? 'tls', array( 'tls', 'ssl', 'none' ), true ) ? $_POST['smtp_encryption'] : 'tls',
+			'username'   => sanitize_text_field( wp_unslash( $_POST['smtp_username'] ?? '' ) ),
+			'password'   => wp_unslash( (string) ( $_POST['smtp_password'] ?? '' ) ),
+			'from_email' => sanitize_email( wp_unslash( $_POST['smtp_from_email'] ?? 'info@magnetlogistics.rw' ) ),
+			'from_name'  => sanitize_text_field( wp_unslash( $_POST['smtp_from_name'] ?? 'Magnet Logistics Ltd' ) ),
+		);
+		$existing = get_option( 'magnet_smtp_settings', array() );
+		if ( '' === $smtp['password'] && ! empty( $existing['password'] ) ) {
+			$smtp['password'] = $existing['password'];
+		}
+		update_option( 'magnet_smtp_settings', $smtp );
+		return 'SMTP settings saved.';
+	} elseif ( 'test_smtp' === $action ) {
+		$to      = 'info@magnetlogistics.rw';
+		$subject = 'Magnet Logistics — Test Notification Email';
+		$body    = "This is a test email from your Magnet Logistics website (" . home_url( '/' ) . ") confirming that Contact Us and Quotation notifications to info@magnetlogistics.rw are working.";
+		$sent    = wp_mail( $to, $subject, $body );
+		return $sent
+			? 'Test email sent to info@magnetlogistics.rw!'
+			: 'Test email failed to send. Please check your SMTP host, port, username, and password below.';
+	}
+
 	// 1. Testimonies
 	if ( 'add_testimony' === $action ) {
 		$name   = sanitize_text_field( wp_unslash( $_POST['t_name'] ?? '' ) );
@@ -378,7 +429,7 @@ function magnet_dash_render_page() {
 	}
 	$notice = magnet_dash_handle_actions();
 	$tab    = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'overview';
-	$valid  = array( 'overview', 'testimonies', 'quotations', 'contact', 'articles', 'gallery' );
+	$valid  = array( 'overview', 'testimonies', 'quotations', 'contact', 'articles', 'gallery', 'email' );
 	if ( ! in_array( $tab, $valid, true ) ) {
 		$tab = 'overview';
 	}
@@ -455,6 +506,7 @@ function magnet_dash_render_page() {
 			<a class="ml-tab <?php echo 'contact' === $tab ? 'active' : ''; ?>" href="<?php echo esc_url( $base_url . '&tab=contact' ); ?>">Contact Us <span class="ml-badge"><?php echo esc_html( $c_total . ( $c_new ? " / {$c_new} new" : '' ) ); ?></span></a>
 			<a class="ml-tab <?php echo 'articles' === $tab ? 'active' : ''; ?>" href="<?php echo esc_url( $base_url . '&tab=articles' ); ?>">Blog Articles <span class="ml-badge"><?php echo esc_html( $a_pub ); ?></span></a>
 			<a class="ml-tab <?php echo 'gallery' === $tab ? 'active' : ''; ?>" href="<?php echo esc_url( $base_url . '&tab=gallery' ); ?>">Gallery <span class="ml-badge"><?php echo esc_html( $g_count ); ?></span></a>
+			<a class="ml-tab <?php echo 'email' === $tab ? 'active' : ''; ?>" href="<?php echo esc_url( $base_url . '&tab=email' ); ?>">Email / SMTP</a>
 		</div>
 
 		<?php if ( 'overview' === $tab ) : ?>
@@ -740,6 +792,42 @@ function magnet_dash_render_page() {
 					</div>
 				<?php endforeach; ?>
 				</div>
+			</div>
+
+		<?php elseif ( 'email' === $tab ) :
+			$smtp = get_option( 'magnet_smtp_settings', array() );
+			?>
+			<div class="ml-card">
+				<h2>Notification Recipient</h2>
+				<p>All <strong>Contact Us</strong> and <strong>Quotation</strong> forms are configured to notify <strong>info@magnetlogistics.rw</strong>.</p>
+			</div>
+			<div class="ml-card">
+				<h2>SMTP Mail Delivery Settings</h2>
+				<p style="color:#64748B;margin-top:0;">Configure authenticated SMTP so WordPress can deliver Contact Us and Quotation notifications to <strong>info@magnetlogistics.rw</strong>.</p>
+				<form method="post">
+					<?php wp_nonce_field( 'magnet_dash_nonce_action', 'magnet_dash_nonce' ); ?>
+					<input type="hidden" name="magnet_dash_action" value="save_smtp" />
+					<p><label><input type="checkbox" name="smtp_enabled" value="1" <?php checked( ! empty( $smtp['enabled'] ) ); ?> /> <strong>Enable SMTP Mail Delivery</strong></label></p>
+					<div class="ml-form-grid">
+						<input type="text" name="smtp_host" value="<?php echo esc_attr( $smtp['host'] ?? '' ); ?>" placeholder="SMTP Host (e.g. smtp.office365.com or smtp.gmail.com)" />
+						<input type="number" name="smtp_port" value="<?php echo esc_attr( $smtp['port'] ?? 587 ); ?>" placeholder="Port (587 or 465)" />
+						<select name="smtp_encryption">
+							<option value="tls" <?php selected( $smtp['encryption'] ?? 'tls', 'tls' ); ?>>STARTTLS (Port 587)</option>
+							<option value="ssl" <?php selected( $smtp['encryption'] ?? 'tls', 'ssl' ); ?>>SSL/TLS (Port 465)</option>
+							<option value="none" <?php selected( $smtp['encryption'] ?? 'tls', 'none' ); ?>>None</option>
+						</select>
+						<input type="text" name="smtp_username" value="<?php echo esc_attr( $smtp['username'] ?? 'info@magnetlogistics.rw' ); ?>" placeholder="SMTP Username" />
+						<input type="password" name="smtp_password" value="" placeholder="<?php echo ! empty( $smtp['password'] ) ? '•••••••• (saved; leave blank to keep)' : 'SMTP Password / App Password'; ?>" />
+						<input type="email" name="smtp_from_email" value="<?php echo esc_attr( $smtp['from_email'] ?? 'info@magnetlogistics.rw' ); ?>" placeholder="From Email" />
+						<input type="text" name="smtp_from_name" value="<?php echo esc_attr( $smtp['from_name'] ?? 'Magnet Logistics Ltd' ); ?>" placeholder="From Name" />
+					</div>
+					<button type="submit" class="button button-primary">Save SMTP Settings</button>
+				</form>
+				<form method="post" style="margin-top:14px;">
+					<?php wp_nonce_field( 'magnet_dash_nonce_action', 'magnet_dash_nonce' ); ?>
+					<input type="hidden" name="magnet_dash_action" value="test_smtp" />
+					<button type="submit" class="button">Send Test Email to info@magnetlogistics.rw</button>
+				</form>
 			</div>
 		<?php endif; ?>
 	</div>
